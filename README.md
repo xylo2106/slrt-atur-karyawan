@@ -108,3 +108,13 @@ https://claude.ai/artifact/UF47P2MuEA26BF2Aw3HgGX
 3. Publikasikan ulang ke artifact claude.ai yang sama.
 
 Update app tidak menghapus data. Data ada di repo data dan server claude.ai, bukan di repo app.
+
+## iPhone / iPad
+
+Fei Fei Sibuk bisa dipasang di iPhone dan iPad tanpa App Store (aplikasi web layar utama):
+
+1. Buka **https://xylo2106.github.io/slrt-atur-karyawan/** di **Safari** (atau scan QR di *Lainnya → Pasang di iPhone / iPad* dari laptop / HP lain).
+2. Ketuk **Bagikan** → **Tambah ke Layar Utama** → **Tambah**.
+3. Buka **Fei Fei Sibuk** dari layar utama, lalu di dalam app: **Lainnya → Penyimpanan → Scan QR** ke QR *Tampilkan QR* di laptop.
+
+App terbuka layar penuh, selalu memakai versi terbaru, dan tetap bisa dibuka saat offline (service worker `sw.js`). File Excel disimpan lewat lembar Bagikan iOS (Simpan ke File, WhatsApp, WeChat, dll.).
