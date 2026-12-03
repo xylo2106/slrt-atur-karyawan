@@ -767,7 +767,7 @@ $$('.tabbar button').forEach(function(b){b.addEventListener('click',function(){s
 
 /* ---------- penyedia terjemahan ---------- */
 var PROV={
-  claude:{name:'Claude',model:'claude-sonnet-5-5',full:true,hint:'Buat kunci di console.anthropic.com. Akun API berbayar terpisah dari langganan Claude.ai.'},
+  claude:{name:'Claude',model:'claude-haiku-5-5',full:true,hint:'Bawaan: Haiku 5.5 (cepat dan hemat). Untuk hasil lebih teliti, isi kolom Model dengan claude-sonnet-5-5 atau claude-opus-5-5. Buat kunci di console.anthropic.com. Akun API berbayar terpisah dari langganan Claude.ai.'},
   gemini:{name:'Gemini',model:'gemini-2.5-flash',full:true,hint:'Buat kunci di Google AI Studio. Bila nama model ditolak, ganti dengan model Gemini terbaru dari daftar di AI Studio.'},
   hymt:{name:'Tencent Hy-MT2',model:'tencent/hy-mt2-7b',full:false,hint:'Buat kunci di openrouter.ai. Hanya mengeluarkan terjemahan, tanpa pinyin dan catatan. Model lain: tencent/hy-mt2-1.8b (lebih murah), tencent/hy-mt2-30b-a3b.'},
   offline:{name:'Offline (ML Kit)',model:'',full:false,nokey:true,hint:'Berjalan tanpa internet setelah model bahasa diunduh sekali (sekitar 30 MB per bahasa, butuh internet saat pertama). Hanya aplikasi Android. Hanya terjemahan, kualitas di bawah Claude.'},
