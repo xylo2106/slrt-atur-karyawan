@@ -174,6 +174,39 @@ summary{padding:14px 16px}
 .cvfoot .go{flex:1}
 .go.alt{background:var(--panel);color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
 .go.live{outline:3px solid var(--gold)}
+
+/* ---- tata letak ala aplikasi penerjemah: tab bawah, kartu, ubin mode ---- */
+.wrap{padding-bottom:104px}
+.view{display:flex;flex-direction:column;gap:14px}
+.view[hidden]{display:none}
+.card{position:relative}
+.xbtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--deep);font-size:22px;line-height:1;display:grid;place-items:center}
+.xbtn[hidden]{display:none}
+.xbtn:focus-visible{outline:2px solid var(--seal)}
+.card textarea{padding-right:40px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:0;border-radius:18px;background:var(--panel);box-shadow:0 1px 0 var(--rule);color:var(--ink);font:500 13px var(--font-ui)}
+.tile .ic{width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--deep)}
+.tile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile[aria-pressed="true"]{background:var(--soft)}
+.tile[aria-pressed="true"] .ic{background:var(--deep);color:var(--seal-ink)}
+.tile[hidden]{display:none}
+.tile:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--panel);border-top:1px solid var(--rule);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font:500 12px var(--font-ui);border-radius:12px}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--deep)}
+.tabbar button[aria-current="page"] span{font-weight:700}
+.tabbar button:focus-visible{outline:2px solid var(--seal)}
+.panel{background:var(--panel);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--rule)}
+.panel h2{margin:0 0 10px;font-size:17px}
+.seg{display:flex;background:var(--panel);border-radius:999px;padding:4px;box-shadow:0 1px 0 var(--rule);margin:10px 0}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:600 14px var(--font-ui);color:var(--muted)}
+.seg button.on{background:var(--soft);color:var(--deep)}
+.hist{background:var(--panel);border-radius:18px;padding:2px 14px}
+.hist:empty{display:none}
+.starbtn{font-size:20px;line-height:1;padding:4px 8px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--muted)}
+.starbtn.on{color:var(--gold);border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -212,14 +245,9 @@ summary{padding:14px 16px}
 
       <h1>TranslateGo</h1>
     </div>
-    <div class="topact">
-    <button class="pill" id="tConv" type="button">Percakapan</button>
-    <button class="iconbtn" id="gear" type="button" aria-label="Pengaturan">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-    </button>
-    </div>
   </div>
 
+  <div id="vHome" class="view">
   <div class="langbar">
     <select id="fromLang" aria-label="Bahasa asal">
       <option value="id">Indonesia</option>
@@ -233,18 +261,12 @@ summary{padding:14px 16px}
   </div>
 
   <div class="card">
+    <button class="xbtn" id="clear" type="button" aria-label="Hapus teks" hidden>×</button>
     <textarea id="src" rows="4" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Teks yang diterjemahkan"></textarea>
     <div id="attBox" class="att" hidden></div>
     <div id="urlRow" class="urlrow" hidden>
       <input id="urlIn" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://alamat-situs.com/halaman" aria-label="Alamat situs">
       <button class="btn small" id="urlGo" type="button">Ambil teks</button>
-    </div>
-    <div class="toolrow" id="toolRow">
-      <button class="chip" id="tVoice" type="button" aria-pressed="false">Suara</button>
-      <button class="chip" id="tCam" type="button">Kamera</button>
-      <button class="chip" id="tFile" type="button">Berkas</button>
-      <button class="chip" id="tHand" type="button">Tulis</button>
-      <button class="chip" id="tWeb" type="button">Situs</button>
     </div>
     <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
     <input type="file" id="fileAny" accept="image/*,application/pdf,.pdf" hidden>
@@ -254,25 +276,37 @@ summary{padding:14px 16px}
         <label class="choice"><input type="radio" name="tone" value="santai"><span>你 Rekan</span></label>
       </fieldset>
       <span class="grow"></span>
-      <button class="linkbtn" id="clear" type="button">Hapus</button>
       <button class="go" id="go" type="button">Terjemahkan</button>
     </div>
   </div>
+  <div class="tiles" id="tiles">
+    <button class="tile" id="tVoice" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="lb">Suara</span></button>
+    <button class="tile" id="tConv" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M18 9h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2v3l-3-3h-3"/></svg></span><span class="lb">Percakapan</span></button>
+    <button class="tile" id="tCam" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="lb">Kamera</span></button>
+    <button class="tile" id="tHand" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg></span><span class="lb">Tulis</span></button>
+    <button class="tile" id="tFile" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="lb">Dokumen</span></button>
+    <button class="tile" id="tWeb" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="lb">Situs</span></button>
+  </div>
+
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
   <section id="result" aria-live="polite" aria-label="Hasil terjemahan"></section>
   <div id="fullWrap" hidden><button class="btn" id="fullBtn" type="button">Lengkapi dengan pinyin dan alternatif</button></div>
 
-  <section id="histBox" hidden>
-    <div class="histHead">
-      <h2>Favorit dan riwayat</h2>
-      <button class="btn small" id="histClear" type="button">Kosongkan</button>
-    </div>
-    <div class="hist" id="hist"></div>
-  </section>
+  </div>
 
-  <details id="cfgBox">
-    <summary>Pengaturan</summary>
+  <div id="vHist" class="view" hidden>
+    <section id="histBox">
+      <div class="histHead"><h2>Riwayat</h2><button class="btn small" id="histClear" type="button">Kosongkan</button></div>
+      <div class="seg" role="tablist"><button type="button" id="hfAll" class="on">Semua</button><button type="button" id="hfFav">Favorit</button></div>
+      <div class="hist" id="hist"></div>
+      <p class="caption" id="histEmpty" hidden></p>
+    </section>
+  </div>
+
+  <div id="vSet" class="view" hidden>
+  <section id="cfgBox" class="panel">
+    <h2>Penyedia terjemahan</h2>
     <div class="detailsBody">
       <p class="hint">Kunci API hanya disimpan di ponsel ini dan dikirim langsung ke penyedia yang Anda pilih.</p>
       <label class="fieldlabel" for="provider">Penyedia terjemahan</label>
@@ -296,10 +330,10 @@ summary{padding:14px 16px}
         <option value="gemini">Gemini</option>
       </select>
     </div>
-  </details>
+  </section>
 
-  <details id="glossBox">
-    <summary>Glosarium nama dan istilah</summary>
+  <section id="glossBox" class="panel">
+    <h2>Glosarium nama dan istilah</h2>
     <div class="detailsBody">
       <p class="hint">Satu pasangan per baris. Daftar ini dikirim bersama setiap terjemahan supaya nama orang dan istilah kerja konsisten. Tambahkan sendiri bila ada nama atau istilah baru.</p>
       <label class="fieldlabel" for="gloss">Daftar glosarium</label>
@@ -308,8 +342,15 @@ summary{padding:14px 16px}
         <button class="btn" id="glossReset" type="button">Kembalikan bawaan</button>
       </div>
     </div>
-  </details>
+  </section>
+  </div>
 </main>
+
+<nav class="tabbar" aria-label="Menu utama">
+  <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Terjemah</span></button>
+  <button type="button" data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button>
+  <button type="button" data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Pengaturan</span></button>
+</nav>
 
 <div id="hw" class="overlay" hidden role="dialog" aria-label="Tulisan tangan">
   <div class="ovbar"><strong>Tulis dengan jari</strong><button class="btn small" id="hwClose" type="button">Tutup</button></div>
@@ -575,6 +616,11 @@ function render(raw,opts){
     tools.append(sp);
   }
   tools.append(copyBtn(r.main,'terjemahan'));
+  if(opts.entry){
+    var en=opts.entry,sb=el('button',{class:'starbtn'+(en.fav?' on':''),type:'button','aria-label':'Favorit','aria-pressed':en.fav?'true':'false',text:en.fav?'★':'☆'});
+    sb.addEventListener('click',function(){en.fav=!en.fav;store.set('history',state.history);sb.className='starbtn'+(en.fav?' on':'');sb.textContent=en.fav?'★':'☆';sb.setAttribute('aria-pressed',en.fav?'true':'false');renderHistory()});
+    tools.append(sb);
+  }
   head.append(tools);
   main.append(head);
   var mt=el('p',{class:'mainText'+(isZhOut?' zh':''),text:r.main});
@@ -623,11 +669,14 @@ function render(raw,opts){
 }
 
 /* ---------- history ---------- */
+var histFilter='all';
 function renderHistory(){
-  var box=$('#hist'), wrap=$('#histBox');
+  var box=$('#hist'), empty=$('#histEmpty');
   box.replaceChildren();
-  wrap.hidden=!state.history.length;
   var ordered=state.history.filter(function(h){return h.fav}).concat(state.history.filter(function(h){return !h.fav}));
+  if(histFilter==='fav')ordered=ordered.filter(function(h){return h.fav});
+  empty.hidden=ordered.length>0;
+  empty.textContent=histFilter==='fav'?'Belum ada favorit. Ketuk bintang pada hasil terjemahan.':'Belum ada riwayat. Terjemahan Anda akan tersimpan di sini.';
   ordered.forEach(function(h){
     var r=parse(h.raw);
     var row=el('div',{class:'histRow'});
@@ -638,9 +687,10 @@ function renderHistory(){
     b.addEventListener('click',function(){
       state.dir=validDir(h.dir)?h.dir:'id-zh';state.tone=h.tone;
       syncControls();
-      srcEl.value=h.src;
-      render(h.raw,{dir:state.dir});
+      srcEl.value=h.src;syncClear();
+      render(h.raw,{dir:state.dir,entry:h});
       setStatus('');
+      showTab('home');
       resultEl.scrollIntoView({block:'nearest',behavior:'smooth'});
     });
     var star=el('button',{class:'star'+(h.fav?' on':''),type:'button','aria-label':h.fav?'Hapus dari favorit':'Tandai favorit','aria-pressed':h.fav?'true':'false',text:h.fav?'★':'☆'});
@@ -654,16 +704,18 @@ function renderHistory(){
     box.append(row);
   });
 }
+$('#hfAll').addEventListener('click',function(){histFilter='all';$('#hfAll').className='on';$('#hfFav').className='';renderHistory()});
+$('#hfFav').addEventListener('click',function(){histFilter='fav';$('#hfFav').className='on';$('#hfAll').className='';renderHistory()});
 function saveHistory(entry){
   var old=state.history.filter(function(h){return h.src===entry.src&&h.dir===entry.dir&&h.tone===entry.tone})[0];
   if(old&&old.fav)entry.fav=true;
   state.history=state.history.filter(function(h){return h!==old});
   state.history.unshift(entry);
-  var favs=state.history.filter(function(h){return h.fav});
   var rest=state.history.filter(function(h){return !h.fav}).slice(0,25);
   state.history=state.history.filter(function(h){return h.fav||rest.indexOf(h)>=0});
   store.set('history',state.history);
   renderHistory();
+  return entry;
 }
 
 /* ---------- controls ---------- */
@@ -694,14 +746,24 @@ toEl.addEventListener('change',function(){
   setDir((t===p[0]?p[1]:p[0])+'-'+t);
 });
 $('#swap').addEventListener('click',function(){var p=state.dir.split('-');setDir(p[1]+'-'+p[0])});
-$('#gear').addEventListener('click',function(){var g=$('#cfgBox');g.open=!g.open;if(g.open)g.scrollIntoView({behavior:'smooth',block:'start'})});
-clearEl.addEventListener('click',function(){srcEl.value='';clearAttach();setStatus('');srcEl.focus()});
+clearEl.addEventListener('click',function(){srcEl.value='';clearAttach();setStatus('');syncClear();srcEl.focus()});
+function syncClear(){clearEl.hidden=!(srcEl.value||state.att)}
+srcEl.addEventListener('input',syncClear);
 $('#histClear').addEventListener('click',function(){state.history=state.history.filter(function(h){return h.fav});store.set('history',state.history);renderHistory()});
 
 var glossEl=$('#gloss');
 glossEl.value=state.glossary;
 glossEl.addEventListener('input',function(){state.glossary=glossEl.value;store.set('glossary',state.glossary)});
 $('#glossReset').addEventListener('click',function(){state.glossary=DEFAULT_GLOSSARY;glossEl.value=DEFAULT_GLOSSARY;store.set('glossary',DEFAULT_GLOSSARY)});
+
+/* ---------- tab bawah ---------- */
+function showTab(name){
+  ['home','hist','set'].forEach(function(n){$('#v'+n.charAt(0).toUpperCase()+n.slice(1)).hidden=(n!==name)});
+  $$('.tabbar button').forEach(function(b){if(b.getAttribute('data-tab')===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+function openSettings(){showTab('set')}
+$$('.tabbar button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
 
 /* ---------- penyedia terjemahan ---------- */
 var PROV={
@@ -741,7 +803,7 @@ function showCfg(){
 provEl.addEventListener('change',function(){var c=loadCfg();c.provider=provEl.value;try{localStorage.setItem('tg.cfg2',JSON.stringify(c))}catch(e){}showCfg()});
 [keyEl,modelEl,fullProvEl].forEach(function(el){el.addEventListener('change',saveCfg)});
 showCfg();
-if(!PROV[loadCfg().provider].nokey&&!loadCfg().keys[loadCfg().provider]){var g0=$('#cfgBox');if(g0)g0.open=true}
+if(!PROV[loadCfg().provider].nokey&&!loadCfg().keys[loadCfg().provider]){setStatus('Mulai dengan mengisi kunci API di tab Pengaturan.')}
 
 function setBusy(b){
   state.running=b;
@@ -899,8 +961,8 @@ function renderAttach(){
   x.addEventListener('click',clearAttach);
   attBox.append(x);
 }
-function clearAttach(){state.att=null;renderAttach()}
-function setAttach(a){state.att=a;renderAttach()}
+function clearAttach(){state.att=null;renderAttach();syncClear()}
+function setAttach(a){state.att=a;renderAttach();syncClear()}
 function readB64(file){
   return new Promise(function(resolve,reject){
     var fr=new FileReader();
@@ -1027,7 +1089,7 @@ function speechError(why){
 }
 var voiceBtn=$('#tVoice');
 if(!hasNative('listen'))voiceBtn.hidden=true;
-function voiceUi(on){voiceBtn.setAttribute('aria-pressed',on?'true':'false');voiceBtn.textContent=on?'Dengarkan… ketuk selesai':'Suara'}
+function voiceUi(on){voiceBtn.setAttribute('aria-pressed',on?'true':'false');voiceBtn.querySelector('.lb').textContent=on?'Mendengar…':'Suara'}
 voiceBtn.addEventListener('click',function(){
   if(listenState.active){stopListen();voiceUi(false);return}
   voiceUi(true);setStatus('');
@@ -1094,8 +1156,8 @@ async function run(useFull){
   if(att&&!PROV[prov].full)prov=c.full;
   if(!PROV[prov].nokey&&!c.keys[prov]){
     setStatus('Isi kunci API '+PROV[prov].name+' di bagian Pengaturan dulu.'+(att?' Foto dan berkas butuh Claude atau Gemini.':''));
-    var g=$('#cfgBox');if(g)g.open=true;
-    if(useFull!==true)keyEl.focus();
+    openSettings();
+    if(useFull!==true)setTimeout(function(){keyEl.focus()},50);
     return;
   }
   var useDir=state.dir, useTone=state.tone;
@@ -1112,7 +1174,8 @@ async function run(useFull){
     if(parse(finalText).main){
       setStatus(res.truncated?'Hasil terpotong. Coba kalimat atau halaman yang lebih pendek.':'');
       var label=att?((att.kind==='pdf'?'[PDF] ':(att.kind==='hand'?'[Tulisan tangan] ':'[Foto] '))+(att.name||'')):src;
-      saveHistory({dir:useDir,tone:useTone,src:label,raw:finalText,t:Date.now()});
+      var entry=saveHistory({dir:useDir,tone:useTone,src:label,raw:finalText,t:Date.now()});
+      render(finalText,{dir:useDir,entry:entry});
       if(att)clearAttach();
       fullWrap.hidden=PROV[prov].full||!!att;
       fullBtn.textContent='Lengkapi dengan '+PROV[c.full].name+' (pinyin, alternatif, catatan)';
@@ -1141,6 +1204,7 @@ srcEl.addEventListener('keydown',function(e){
 /* ---------- start ---------- */
 syncControls();
 renderHistory();
+syncClear();
 render(EXAMPLE_RAW,{dir:'id-zh',example:true});
 })();
 </script>
