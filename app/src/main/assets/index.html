@@ -236,6 +236,33 @@ summary{padding:14px 16px}
 .dpanel .ditem[aria-current="page"]{background:var(--soft);color:var(--deep);font-weight:700}
 .dpanel button:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
 .dfoot{margin-top:auto;font-size:13px;color:var(--muted)}
+
+/* ---- halaman hasil (layar penuh) ---- */
+.rv{z-index:35;background:var(--paper)}
+.rvbar{display:grid;grid-template-columns:44px 1fr 44px 1fr;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--rule)}
+.rvbar .lg{font:600 17px var(--font-ui);text-align:center;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvscroll{flex:1;overflow:auto;padding:14px 18px}
+.rvsrc{display:flex;flex-direction:column;gap:10px}
+.rvtools{display:flex;align-items:center;gap:8px}
+.rvtools .grow{flex:1}
+.roundbtn{width:44px;height:44px;border-radius:999px;border:0;background:var(--soft);color:var(--deep);display:grid;place-items:center}
+.roundbtn svg,.rvfoot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.roundbtn:focus-visible,.rvfoot button:focus-visible,.rvsrc p:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+#rvSrc{margin:0;font-size:20px;line-height:1.5;min-height:30px;overflow-wrap:anywhere;cursor:text}
+.rv hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
+.rv #result{background:transparent;box-shadow:none;padding:0;border-radius:0}
+.rv #result .mainText{font-size:32px;line-height:1.4;color:var(--ink)}
+.rv #result .mainText.zh{font-size:40px;line-height:1.4}
+.rv.big #result .mainText{font-size:46px}.rv.big #result .mainText.zh{font-size:56px}
+.rv.nopy .facts{display:none}
+.rvfoot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px calc(10px + env(safe-area-inset-bottom))}
+.micbig{width:76px;height:76px;border-radius:50%;border:0;background:var(--deep);color:var(--seal-ink);display:grid;place-items:center}
+.micbig svg{width:34px;height:34px}
+.micbig.live{outline:4px solid var(--gold);outline-offset:3px}
+.micbig[hidden]{display:none}
+.rvrow{display:flex;width:100%;justify-content:space-around}
+.rvrow button{border:0;background:none;color:var(--ink);width:56px;height:48px;display:grid;place-items:center;font:600 20px var(--font-ui)}
+.rvrow button[aria-pressed="true"]{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -396,6 +423,38 @@ summary{padding:14px 16px}
   </nav>
 </div>
 
+
+<div id="rv" class="overlay rv" hidden role="dialog" aria-label="Hasil terjemahan">
+  <div class="rvbar">
+    <button class="iconbtn" id="rvBack" type="button" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <span class="lg" id="rvFrom"></span>
+    <button class="swap" id="rvSwap" type="button" aria-label="Tukar bahasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button>
+    <span class="lg" id="rvTo"></span>
+  </div>
+  <div class="rvscroll">
+    <section class="rvsrc" aria-label="Teks asal">
+      <div class="rvtools">
+        <button class="roundbtn" id="rvSay" type="button" aria-label="Dengarkan teks asal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+        <button class="roundbtn" id="rvCopySrc" type="button" aria-label="Salin teks asal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <span class="grow"></span>
+        <button class="roundbtn" id="rvClear" type="button" aria-label="Hapus dan kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <p id="rvSrc" tabindex="0" role="button" aria-label="Ubah teks asal"></p>
+    </section>
+    <hr>
+    <div id="rvBody"></div>
+  </div>
+  <div class="rvfoot">
+    <button class="micbig" id="rvMic" type="button" aria-label="Bicara"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <div class="rvrow">
+      <button id="rvShare" type="button" aria-label="Bagikan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 9l5-5 5 5M5 14v5h14v-5"/></svg></button>
+      <button id="rvStar" type="button" aria-label="Favorit" aria-pressed="false">☆</button>
+      <button id="rvPy" type="button" aria-label="Tampilkan atau sembunyikan pinyin">ǎ</button>
+      <button id="rvBig" type="button" aria-label="Perbesar teks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+    </div>
+  </div>
+</div>
+
 <div id="hw" class="overlay" hidden role="dialog" aria-label="Tulisan tangan">
   <div class="ovbar"><strong>Tulis dengan jari</strong><button class="btn small" id="hwClose" type="button">Tutup</button></div>
   <canvas id="hwCanvas"></canvas>
@@ -514,7 +573,7 @@ function el(tag,attrs){
   for(var i=2;i<arguments.length;i++){if(arguments[i]!=null)n.append(arguments[i])}
   return n;
 }
-function setStatus(t){statusEl.textContent=t||''}
+function setStatus(t){statusEl.textContent=t||'';var m=document.getElementById('rvStatusMirror');if(m)m.textContent=t||''}
 
 /* ---------- parsing ---------- */
 function clean(s){return s.replace(/\*\*/g,'').replace(/`/g,'').trim()}
@@ -640,6 +699,9 @@ function copyBtn(text,what){
 /* ---------- render ---------- */
 function render(raw,opts){
   opts=opts||{};
+  if(opts.entry)state.curEntry=opts.entry;
+  if(!opts.example)state.curRaw=raw;
+  rvStarSync();
   var dir=opts.dir||state.dir;
   var dp=dir.split('-'), tl=LBY[dp[1]]||LBY.zh;
   var r=parse(raw);
@@ -735,7 +797,7 @@ function renderHistory(){
       render(h.raw,{dir:state.dir,entry:h});
       setStatus('');
       showTab('home');
-      resultEl.scrollIntoView({block:'nearest',behavior:'smooth'});
+      openRv();rvSrc.textContent=h.src;
     });
     var star=el('button',{class:'star'+(h.fav?' on':''),type:'button','aria-label':h.fav?'Hapus dari favorit':'Tandai favorit','aria-pressed':h.fav?'true':'false',text:h.fav?'★':'☆'});
     star.addEventListener('click',function(e){
@@ -1153,16 +1215,71 @@ function speechError(why){
 }
 var voiceBtn=$('#tVoice');
 if(!hasNative('listen'))voiceBtn.hidden=true;
-function voiceUi(on){voiceBtn.setAttribute('aria-pressed',on?'true':'false');voiceBtn.querySelector('.lb').textContent=on?'Mendengar…':'Suara'}
-voiceBtn.addEventListener('click',function(){
+function voiceUi(on){var rm=document.getElementById('rvMic');if(rm)rm.classList.toggle('live',on);voiceBtn.setAttribute('aria-pressed',on?'true':'false');voiceBtn.querySelector('.lb').textContent=on?'Mendengar…':'Suara'}
+function startVoice(){
   if(listenState.active){stopListen();voiceUi(false);return}
+  openRv();rvSrc.textContent='Mendengarkan…';resultEl.replaceChildren();fullWrap.hidden=true;
   voiceUi(true);setStatus('');
   startListen(LBY[state.dir.split('-')[0]].bcp,function(type,text){
-    if(type==='partial'){srcEl.value=text}
-    else if(type==='final'){voiceUi(false);srcEl.value=text;if(text.trim())run(false)}
-    else{voiceUi(false);setStatus(speechError(text))}
+    if(type==='partial'){srcEl.value=text;rvSrc.textContent=text}
+    else if(type==='final'){voiceUi(false);srcEl.value=text;syncClear();if(text.trim())run(false);else{rvSrc.textContent='';setStatus(speechError('nomatch'))}}
+    else{voiceUi(false);rvSrc.textContent='';setStatus(speechError(text))}
   });
+}
+voiceBtn.addEventListener('click',startVoice);
+
+/* ---------- halaman hasil ---------- */
+var rv=$('#rv'),rvSrc=$('#rvSrc'),rvMic=$('#rvMic');
+if(!hasNative('listen'))rvMic.hidden=true;
+rvMic.addEventListener('click',startVoice);
+var rvBody=$('#rvBody');
+var rvStat=document.createElement('p');rvStat.className='status';rvStat.id='rvStatusMirror';rvStat.setAttribute('role','status');rvStat.setAttribute('aria-live','polite');
+rvBody.append(rvStat,resultEl,fullWrap);
+function rvLabels(){var p=state.dir.split('-');$('#rvFrom').textContent=LBY[p[0]].n;$('#rvTo').textContent=LBY[p[1]].n}
+function openRv(){
+  rvLabels();
+  if(!rv.hidden)return;
+  rv.hidden=false;rv.classList.remove('big');
+  try{history.pushState({rv:1},'')}catch(e){}
+}
+function hideRv(){
+  if(rv.hidden)return;
+  stopListen();voiceUi(false);
+  if(state.ctrl)state.ctrl.abort();
+  rv.hidden=true;
+}
+function closeRv(){
+  if(rv.hidden)return;
+  if(history.state&&history.state.rv){history.back()}else hideRv();
+}
+window.addEventListener('popstate',function(){hideRv()});
+$('#rvBack').addEventListener('click',closeRv);
+$('#rvClear').addEventListener('click',function(){srcEl.value='';syncClear();closeRv();srcEl.focus()});
+rvSrc.addEventListener('click',function(){closeRv();setTimeout(function(){srcEl.focus()},50)});
+rvSrc.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();rvSrc.click()}});
+$('#rvSwap').addEventListener('click',function(){$('#swap').click();rvLabels();if(srcEl.value.trim())run(false)});
+$('#rvSay').addEventListener('click',function(){var t=srcEl.value.trim();if(t)speak(t,LBY[state.dir.split('-')[0]].bcp)});
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){setStatus(msg||'Tersalin.')},function(){setStatus('Tidak bisa menyalin.')})}
+  else setStatus('Tidak bisa menyalin.');
+}
+$('#rvCopySrc').addEventListener('click',function(){var t=srcEl.value.trim();if(t)copyText(t,'Teks asal tersalin.')});
+$('#rvShare').addEventListener('click',function(){
+  var t=parse(state.curRaw||'').main;if(!t)return;
+  if(navigator.share){navigator.share({text:t}).catch(function(){})}else copyText(t,'Terjemahan tersalin.');
 });
+function rvStarSync(){
+  var b=document.getElementById('rvStar');if(!b)return;
+  var on=!!(state.curEntry&&state.curEntry.fav);
+  b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on?'true':'false');
+}
+$('#rvStar').addEventListener('click',function(){
+  var en=state.curEntry;if(!en)return;
+  en.fav=!en.fav;store.set('history',state.history);renderHistory();rvStarSync();
+  var sb=resultEl.querySelector('.starbtn');if(sb){sb.className='starbtn'+(en.fav?' on':'');sb.textContent=en.fav?'★':'☆';sb.setAttribute('aria-pressed',en.fav?'true':'false')}
+});
+$('#rvPy').addEventListener('click',function(){rv.classList.toggle('nopy')});
+$('#rvBig').addEventListener('click',function(){rv.classList.toggle('big')});
 
 /* percakapan 1:1 */
 var cv=$('#cv'), cvList=$('#cvList'), cvStatus=$('#cvStatus'), cvBusy=false, cvLive=null;
@@ -1225,6 +1342,8 @@ async function run(useFull){
     return;
   }
   var useDir=state.dir, useTone=state.tone;
+  openRv();
+  rvSrc.textContent=src||(att?((att.name)||'Berkas'):'');
   setBusy(true);
   fullWrap.hidden=true;
   setStatus(prov==='offline'?'Menerjemahkan (unduhan model pertama bisa memakan waktu)…':'Menerjemahkan…');
