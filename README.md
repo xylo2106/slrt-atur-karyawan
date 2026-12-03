@@ -72,10 +72,11 @@ Di iPhone, kalau app dipasang ke Layar Utama (*Add to Home Screen*), hubungkan d
 
 **Sinkron antar perangkat:** perubahan dikirim ±3 detik setelah berhenti mengetik. Perangkat lain mengambil perubahan saat app dibuka kembali, dan setiap 1 menit selama app terbuka. Jika dua perangkat mengubah bulan yang sama, perubahan pada tanggal berbeda digabung otomatis. Jika tanggal yang sama diubah di dua perangkat, simpanan terakhir yang dipakai.
 
-- **Beranda baru** — sapaan dengan avatar, lonceng "Perlu perhatian", judul besar *Sibuk? Atur & Kirim.*, pencarian karyawan, strip minggu, kategori melengkung (shift pagi/malam, Semua, Reguler, Tidak masuk) dan kartu karyawan dengan kode hari itu (tombol + untuk mengubah kode). Tab bawah berbentuk kapsul gelap melayang.
-- **Tampilan mobile** — strip tanggal satu minggu (ketuk tanggal, geser untuk pindah minggu), tab bawah dengan penanda aktif, animasi perpindahan halaman dan tanggal, angka & grafik beranda bergerak saat dibuka, lembar bawah bisa ditarik ke bawah untuk menutup, getar ringan di APK 1.0.10+. Animasi dimatikan otomatis bila HP memakai pengaturan "kurangi gerakan".
-- **Kirim ke WeChat** — setiap pesan (jadwal shift, area kerja, daftar hadir) bisa dikirim ke WhatsApp atau WeChat. Pesan WeChat memakai bahasa sendiri (bawaan 中文, bisa diubah di Pesan → Format pesan) dan tanpa tanda bintang. Di APK tombol WeChat langsung membuka "Kirim ke teman" di WeChat; di laptop teks disalin untuk ditempel.
-- **Pendamping China di area kerja** — daftar pendamping China (nama 中文, pinyin, jabatan) diatur di Pengaturan → Pendamping China. Pendamping bukan karyawan: tidak masuk daftar karyawan, jadwal, maupun absensi. Di Pesan → Area kerja tiap area punya baris Indonesia dan Pendamping; di pesan, nama pendamping tampil di samping pekerja Indonesia (`A1 | Akmal, Afdal | 刘鹏, 马朋毅`). Nama China yang terlanjur dimasukkan sebagai karyawan terdeteksi dan bisa dipindahkan dengan satu ketukan. Pesan bahasa Indonesia memakai pinyin, Mandarin memakai 汉字, dua bahasa memakai keduanya.
+- **Beranda:** pita biru tua PT SLRT dengan sapaan dan pencarian karyawan, kartu hari ini (strip minggu, jumlah hadir, komposisi), Tim hari ini dengan status berwarna, kirim laporan WA/WeChat, perlu perhatian. Di komputer ada rel menu kiri; di HP tab bawah putih.
+- **Profil karyawan:** kartu profil (NIK · Nama), atasan langsung, bawahan, satu regu; tab Ringkasan, Data, Jadwal, Cuti, dan Riwayat karier yang tercatat otomatis.
+- **Tampilan mobile:** strip tanggal satu minggu (ketuk tanggal, geser untuk pindah minggu), tab bawah dengan penanda aktif, animasi perpindahan halaman dan tanggal, angka & grafik beranda bergerak saat dibuka, lembar bawah bisa ditarik ke bawah untuk menutup, getar ringan di APK 1.0.10+. Animasi dimatikan otomatis bila HP memakai pengaturan "kurangi gerakan".
+- **Kirim ke WeChat:** setiap pesan (jadwal shift, area kerja, daftar hadir) bisa dikirim ke WhatsApp atau WeChat. Pesan WeChat memakai bahasa sendiri (bawaan 中文, bisa diubah di Pesan → Format pesan) dan tanpa tanda bintang. Di APK tombol WeChat langsung membuka "Kirim ke teman" di WeChat; di laptop teks disalin untuk ditempel.
+- **Pendamping China di area kerja:** daftar pendamping China (nama 中文, pinyin, jabatan) diatur di Pengaturan → Pendamping China. Pendamping bukan karyawan: tidak masuk daftar karyawan, jadwal, maupun absensi. Di Pesan → Area kerja tiap area punya baris Indonesia dan Pendamping; di pesan, nama pendamping tampil di samping pekerja Indonesia (`A1 | Akmal, Afdal | 刘鹏, 马朋毅`). Nama China yang terlanjur dimasukkan sebagai karyawan terdeteksi dan bisa dipindahkan dengan satu ketukan. Pesan bahasa Indonesia memakai pinyin, Mandarin memakai 汉字, dua bahasa memakai keduanya.
 
 ## Menjalankan dari GitHub Pages
 
@@ -103,7 +104,7 @@ https://claude.ai/artifact/UF47P2MuEA26BF2Aw3HgGX
 
 ## Cara update app
 
-1. Ubah `index.html` (atau minta Claude mengubahnya di chat).
+1. Ubah file sumber di `src/` (atau minta Claude mengubahnya di chat), lalu jalankan `python3 src/build.py` untuk membuat `index.html`. Arah dan alasan desain ada di `DESIGN.md`.
 2. Commit & push ke repo ini. GitHub Pages ikut terbarui dalam 1–2 menit.
 3. Publikasikan ulang ke artifact claude.ai yang sama.
 

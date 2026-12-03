@@ -1,0 +1,25 @@
+/* Nama variabel lama di style.css, diarahkan ke token di tokens.css */
+:root{
+  --blue: var(--color-accent);
+  --blue-h: var(--color-accent-hover);
+  --blue-a: var(--color-accent-text);
+  --blue-l: var(--color-accent-soft);
+  --blue-ll: var(--color-accent-wash);
+  --t1: var(--color-text);
+  --t2: var(--color-text-muted);
+  --t3: var(--color-text-subtle);
+  --line: var(--color-border);
+  --div: var(--color-divider);
+  --bg: var(--color-bg);
+  --card: var(--color-surface);
+  --green: var(--color-success-fill);
+  --green-l: var(--color-success-soft);
+  --orange: var(--color-warning-fill);
+  --orange-l: var(--color-warning-soft);
+  --red: var(--color-danger);
+  --red-l: var(--color-danger-soft);
+  --acc: var(--color-brand);
+  --ink: var(--color-ink);
+  --r: var(--radius-md);
+  --font: var(--font-sans);
+}
