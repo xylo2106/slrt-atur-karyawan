@@ -10,15 +10,15 @@
 <style>
 :root{
   /* Gaya: kartu putih di atas latar hijau pucat, aksen hijau naga. Bar bahasa di atas, kartu input besar, hasil di bawah. */
-  --paper:#EAF1ED;
+  --paper:#F7F1E8;
   --panel:#FFFFFF;
-  --ink:#14231C;
-  --muted:#55665D;
-  --rule:#DCE6E0;
-  --seal:#12A06A;
+  --ink:#2A1B16;
+  --muted:#6B5A4E;
+  --rule:#E4D9C8;
+  --seal:#9B2A1E;
   --seal-ink:#FFFFFF;
-  --soft:#E1F4EA;
-  --deep:#0F6B4B;
+  --soft:#F6E3DD;
+  --deep:#9B2A1E;
   --gold:#E3A31F;
   --font-ui:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --font-zh:'Noto Serif SC','Songti SC','STSong','Noto Serif CJK SC',serif;
@@ -26,12 +26,12 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#0C1612;--panel:#15231D;--ink:#E4EEE8;--muted:#8EA399;--rule:#24362D;--seal:#2CC48A;--seal-ink:#06150E;--soft:#17382B;--deep:#7FE0B6;--gold:#F2B632;
+    --paper:#1A1210;--panel:#251A17;--ink:#F4EFE0;--muted:#C2AFA2;--rule:#3A2B26;--seal:#FF8A6B;--seal-ink:#1A1210;--soft:#3A211B;--deep:#FF8A6B;--gold:#F2B632;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0C1612;--panel:#15231D;--ink:#E4EEE8;--muted:#8EA399;--rule:#24362D;--seal:#2CC48A;--seal-ink:#06150E;--soft:#17382B;--deep:#7FE0B6;--gold:#F2B632;
+  --paper:#1A1210;--panel:#251A17;--ink:#F4EFE0;--muted:#C2AFA2;--rule:#3A2B26;--seal:#FF8A6B;--seal-ink:#1A1210;--soft:#3A211B;--deep:#FF8A6B;--gold:#F2B632;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -207,14 +207,44 @@ summary{padding:14px 16px}
 .hist:empty{display:none}
 .starbtn{font-size:20px;line-height:1;padding:4px 8px;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--muted)}
 .starbtn.on{color:var(--gold);border-color:var(--gold)}
+
+/* ---- v10: laci hamburger, ubin bertumpuk ---- */
+.wrap{padding-bottom:40px}
+.tabbar{display:none}
+.menubtn{flex:none}
+.top{justify-content:flex-start}
+.brand{flex:1}
+.tiles{grid-template-columns:1fr 1fr;gap:8px}
+.tile{flex-direction:column;justify-content:center;min-height:88px;border-radius:16px;color:#fff;font:600 15px var(--font-ui);box-shadow:none}
+.tile .ic{background:transparent;color:#fff;width:34px;height:34px}
+.tile svg{width:30px;height:30px}
+#tVoice,#tConv{grid-column:1/3}
+#tVoice{background:#9B2A1E}#tConv{background:#8A3320}#tCam{background:#7A3A22}#tHand{background:#6B4025}#tFile{background:#5C4528}#tWeb{background:#4F4A2A}
+.tile[aria-pressed="true"]{background:inherit;outline:3px solid var(--gold);outline-offset:2px}
+.tile[aria-pressed="true"] .ic{background:transparent;color:#fff}
+#tVoice[aria-pressed="true"]{background:#9B2A1E}
+.card textarea::placeholder{font-size:22px;text-align:center}
+.drawer{position:fixed;inset:0;z-index:40}
+.drawer[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.dpanel{position:absolute;left:0;top:0;bottom:0;width:71%;max-width:320px;background:var(--panel);padding:calc(24px + env(safe-area-inset-top)) 16px 20px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.dpanel .dhead{font-size:22px;font-weight:700;margin:0 0 14px}
+.dpanel .dpair{display:flex;background:var(--paper);border-radius:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(60,30,20,.12)}
+.dpanel .dpair button{flex:1;border:0;background:none;padding:14px 4px;font:600 15px var(--font-ui);color:var(--ink)}
+.dpanel .ditem{display:flex;align-items:center;gap:14px;border:0;background:none;color:var(--ink);font:500 17px var(--font-ui);padding:14px 6px;border-radius:12px;text-align:left}
+.dpanel .ditem svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dpanel .ditem[aria-current="page"]{background:var(--soft);color:var(--deep);font-weight:700}
+.dpanel button:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.dfoot{margin-top:auto;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     <div class="brand">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" aria-hidden="true">
-<rect width="108" height="108" fill="#0F6B4B"/>
+<rect width="108" height="108" fill="#9B2A1E"/>
 <g transform="translate(54 54) scale(0.82) translate(-58 -54)">
 <!-- flowing mane -->
 <path fill="#F2B632" d="M52 42 C44 34 34 32 24 34 C32 36 38 40 42 46 C34 44 28 46 22 52 C30 52 36 54 40 58 C34 58 28 62 24 68 C32 66 38 66 44 66 Z"/>
@@ -229,13 +259,13 @@ summary{padding:14px 16px}
 <!-- beard -->
 <path fill="#F2B632" d="M70 72 C68 82 62 88 54 90 C62 86 64 80 62 74 Z"/>
 <!-- mouth + teeth -->
-<path fill="none" stroke="#0F6B4B" stroke-width="2" stroke-linecap="round" d="M95 57 C84 61 70 62 58 60"/>
+<path fill="none" stroke="#9B2A1E" stroke-width="2" stroke-linecap="round" d="M95 57 C84 61 70 62 58 60"/>
 <path fill="#FFFFFF" d="M88 58 L90 62 L91 57.5 Z M80 60 L82 64 L83.5 59.6 Z M72 61 L74 65 L75.5 60.8 Z"/>
 <!-- brow + eye -->
-<path fill="#0F6B4B" d="M60 47 L76 42 L73 49 C68 53 62 53 60 47 Z"/>
+<path fill="#9B2A1E" d="M60 47 L76 42 L73 49 C68 53 62 53 60 47 Z"/>
 <circle cx="68" cy="48.5" r="2" fill="#F2B632"/>
 <!-- nostril and snout line -->
-<circle cx="90" cy="50" r="1.6" fill="#0F6B4B"/>
+<circle cx="90" cy="50" r="1.6" fill="#9B2A1E"/>
 <!-- whiskers -->
 <path fill="none" stroke="#F2B632" stroke-width="2.4" stroke-linecap="round" d="M93 54 C104 54 108 62 104 72"/>
 <path fill="none" stroke="#F2B632" stroke-width="2.4" stroke-linecap="round" d="M90 46 C98 40 104 42 106 34"/>
@@ -351,6 +381,20 @@ summary{padding:14px 16px}
   <button type="button" data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button>
   <button type="button" data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Pengaturan</span></button>
 </nav>
+
+
+<div id="drawer" class="drawer" hidden>
+  <div class="scrim" id="scrim"></div>
+  <nav class="dpanel" aria-label="Menu">
+    <p class="dhead">Cangkem Fei Fei</p>
+    <div class="dpair"><button type="button" id="dFav">Favorit</button><button type="button" id="dHist">Riwayat</button></div>
+    <button class="ditem" type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Terjemah</button>
+    <button class="ditem" type="button" data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat</button>
+    <button class="ditem" type="button" data-tab="gloss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Glosarium</button>
+    <button class="ditem" type="button" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Setelan</button>
+    <p class="dfoot">Terjemahan Indonesia, Mandarin, Inggris</p>
+  </nav>
+</div>
 
 <div id="hw" class="overlay" hidden role="dialog" aria-label="Tulisan tangan">
   <div class="ovbar"><strong>Tulis dengan jari</strong><button class="btn small" id="hwClose" type="button">Tutup</button></div>
@@ -764,6 +808,26 @@ function showTab(name){
 }
 function openSettings(){showTab('set')}
 $$('.tabbar button').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
+
+
+/* ---------- laci hamburger ---------- */
+(function(){
+  var dr=$('#drawer'),mb=$('#menuBtn');
+  function open(){dr.hidden=false;mb.setAttribute('aria-expanded','true')}
+  function close(){dr.hidden=true;mb.setAttribute('aria-expanded','false')}
+  mb.addEventListener('click',open);
+  $('#scrim').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dr.hidden)close()});
+  $$('.ditem').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-tab');
+    if(t==='gloss'){showTab('set');var g=$('#glossBox');if(g)setTimeout(function(){g.scrollIntoView()},0)}else showTab(t);
+    close();
+  })});
+  $('#dHist').addEventListener('click',function(){showTab('hist');$('#hfAll').click();close()});
+  $('#dFav').addEventListener('click',function(){showTab('hist');$('#hfFav').click();close()});
+  var _st=showTab;
+  showTab=function(n){_st(n);$$('.ditem').forEach(function(b){var t=b.getAttribute('data-tab');if(t===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})};
+})();
 
 /* ---------- penyedia terjemahan ---------- */
 var PROV={
